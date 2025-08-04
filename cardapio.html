@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cardápio Interativo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      padding-top: 56px;
+    }
+    table img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+      transform: scale(1.01);
+      transition: 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Katatau</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link active" href="cardapio.html">Cardápio</a></li>
+          <li class="nav-item"><a class="nav-link" href="pedido.html">Pedido</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-5">
+    <h2 class="text-center mb-4">Cardápio</h2>
+
+    <input type="text" id="searchInput" class="form-control mb-3" placeholder="Buscar lanche...">
+
+    <table class="table table-striped table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>Imagem</th>
+          <th>Lanche</th>
+          <th>Preço (R$)</th>
+        </tr>
+      </thead>
+      <tbody id="cardapio">
+        <tr>
+          <td><img src="IMG2/Copilot_20250801_163045.png" alt="Pastel"></td>
+          <td>Pastel</td>
+          <td>4,00</td>
+        </tr>
+        <tr>
+          <td><img src="IMG2/Copilot_20250801_163257.png" alt="Pizza"></td>
+          <td>Pizza</td>
+          <td>10,00</td>
+        </tr>
+        <tr>
+          <td><img src="IMG2/Copilot_20250801_163255.png" alt="Xis"></td>
+          <td>Xis</td>
+          <td>18,00</td>
+        </tr>
+        <tr>
+          <td><img src="IMG2/Copilot_20250801_163827.png" alt="Hambúrguer"></td>
+          <td>Hambúrguer</td>
+          <td>12,00</td>
+        </tr>
+        <tr>
+          <td><img src="IMG2/Copilot_20250801_164420.png" alt="Cachorro-quente"></td>
+          <td>Cachorro-quente</td>
+          <td>10,00</td>
+        </tr>
+        <tr>
+          <td><img src="IMG2/Copilot_20250804_141203.png" alt="Esfirra"></td>
+          <td>Esfirra</td>
+          <td>3,50</td>
+        </tr>
+        <tr>
+          <td><img src="IMG2/Copilot_20250804_134709.png" alt="Combo X-Burguer + Refri"></td>
+          <td>Combo X-Burguer + Refri</td>
+          <td>20,00</td>
+        </tr>
+        <tr>
+          <td><img src="IMG2/Copilot_20250801_165521.png" alt="Suco Natural"></td>
+          <td>Suco Natural</td>
+          <td>6,50</td>
+        </tr>
+        <tr>
+          <td><img src="IMG2/Copilot_20250801_164757.png" alt="Batata Frita"></td>
+          <td>Batata Frita</td>
+          <td>7,00</td>
+        </tr>
+        <tr>
+          <td><img src="IMG2/Copilot_20250804_140750.png" alt="Combo 4 Hambúrgueres"></td>
+          <td>Combo 4 Hambúrgueres + Refri 2L </td>
+          <td>70,00</td>
+        </tr>
+        <tr>
+          <td><img src="IMG2/Copilot_20250801_164545.png" alt="Combo 4 Hambúrgueres"></td>
+          <td>Misto quente</td>
+          <td>6,00</td>
+        </tr>
+         <tr>
+          <td><img src="IMG2/Copilot_20250801_165345.png" alt="Combo 4 Hambúrgueres"></td>
+          <td> refrigerante (lata)</td>
+          <td>5,00</td>
+        </tr>
+        <!-- Adicione mais aqui -->
+      </tbody>
+    </table>
+  </main>
+
+  <footer class="bg-dark text-white text-center py-3 mt-auto">
+    &copy; Katatau 2025
+  </footer>
+
+  <script>
+    const input = document.getElementById("searchInput");
+    input.addEventListener("keyup", function () {
+      const filter = input.value.toLowerCase();
+      const rows = document.querySelectorAll("#cardapio tr");
+      rows.forEach(row => {
+        const texto = row.textContent.toLowerCase();
+        row.style.display = texto.includes(filter) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>

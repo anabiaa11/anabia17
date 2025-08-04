@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pedido - Meu Lanche Senai</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      padding-top: 56px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .lanche-img {
+      width: 80px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .refri-marcas {
+      margin-left: 30px;
+      margin-top: 5px;
+      display: none;
+    }
+    .refri-marcas label {
+      margin-right: 10px;
+    }
+    #qrCodeContainer {
+      margin-top: 20px;
+      text-align: center;
+    }
+    footer {
+      background: #0e0d0d;
+      color: #c2b7b7;
+      text-align: center;
+      padding: 12px 0;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Katatau</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="cardapio.html">Cardápio</a></li>
+        <li class="nav-item"><a class="nav-link active" href="pedido.html">Pedido</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-5">
+  <h2 class="mb-4 text-center">Faça seu Pedido</h2>
+
+  <form id="pedidoForm">
+    <h4>Promoção Selecionada:</h4>
+    <p id="promoSelecionada" class="fst-italic"></p>
+
+    <hr />
+
+    <h4>Refrigerantes</h4>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="Refrigerante" id="checkboxRefri" />
+      <label class="form-check-label" for="checkboxRefri">Incluir Refrigerante</label>
+    </div>
+
+    <div class="refri-marcas" id="marcasRefri">
+      <label>Marca:</label>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="marcaRefri" id="marcaCoca" value="Coca-Cola" />
+        <label class="form-check-label" for="marcaCoca">Coca-Cola</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="marcaRefri" id="marcaPepsi" value="Pepsi" />
+        <label class="form-check-label" for="marcaPepsi">Pepsi</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="marcaRefri" id="marcaFanta" value="Fanta" />
+        <label class="form-check-label" for="marcaFanta">Fanta</label>
+      </div>
+
+      <br />
+
+      <label>Tamanho:</label>
+      <select class="form-select w-auto mt-1" id="tamanhoRefri">
+        <option value="300ml">300ml</option>
+        <option value="500ml" selected>500ml</option>
+        <option value="1L">1L</option>
+      </select>
+    </div>
+
+    <hr />
+
+    <h4>Lanches</h4>
+    <div class="row g-3">
+      <div class="col-md-4 d-flex align-items-center">
+        <input type="checkbox" class="form-check-input me-2" id="lanchePastel" value="Pastel" name="lanches" />
+        <label for="lanchePastel" class="mb-0 d-flex align-items-center">
+          <img src="img/Copilot_20250801_150350.png" alt="Pastel" class="lanche-img me-2" />
+          Pastel
+        </label>
+      </div>
+
+      <div class="col-md-4 d-flex align-items-center">
+        <input type="checkbox" class="form-check-input me-2" id="lanchePizza" value="Pizza" name="lanches" />
+        <label for="lanchePizza" class="mb-0 d-flex align-items-center">
+          <img src="img/Copilot_20250801_155601.png" alt="Pizza" class="lanche-img me-2" />
+          Pizza
+        </label>
+      </div>
+
+      <div class="col-md-4 d-flex align-items-center">
+        <input type="checkbox" class="form-check-input me-2" id="lancheXis" value="Xis" name="lanches" />
+        <label for="lancheXis" class="mb-0 d-flex align-items-center">
+          <img src="img/Copilot_20250801_160911.png" alt="Xis" class="lanche-img me-2" />
+          Xis
+        </label>
+      </div>
+    </div>
+
+    <div class="mt-4 text-center">
+      <button type="submit" class="btn btn-success btn-lg">Finalizar Pedido</button>
+    </div>
+  </form>
+
+  <!-- QR Code fixo (imagem local) -->
+  <div id="qrCodeContainer" class="text-center mt-5">
+    <img src="IMG2/unnamed.jpg" alt="QR Code do pedido" class="img-fluid" style="max-width: 350px;" />
+    <p class="mt-2">Escaneie o QR Code com a câmera do seu celular. </p>
+  </div>
+</main>
+
+<footer>
+  <p>Telefone do Restaurante: (11) 99999-9999</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Promoção da URL
+  function getQueryParam(param) {
+    const params = new URLSearchParams(window.location.search);
+    return params.get(param);
+  }
+
+  const promoSelecionadaElem = document.getElementById('promoSelecionada');
+  const promoSelecionada = getQueryParam('promo');
+  promoSelecionadaElem.textContent = promoSelecionada ? promoSelecionada : 'Nenhuma promoção selecionada.';
+
+  // Refrigerante toggle
+  const checkboxRefri = document.getElementById('checkboxRefri');
+  const marcasRefri = document.getElementById('marcasRefri');
+  checkboxRefri.addEventListener('change', () => {
+    marcasRefri.style.display = checkboxRefri.checked ? 'block' : 'none';
+  });
+
+  // Submissão do pedido
+  document.getElementById('pedidoForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const lanches = [...document.querySelectorAll('input[name="lanches"]:checked')].map(el => el.value);
+    const incluiRefri = checkboxRefri.checked;
+    let marcaRefri = null;
+    let tamanhoRefri = null;
+
+    if (incluiRefri) {
+      const marcaRadio = document.querySelector('input[name="marcaRefri"]:checked');
+      if (!marcaRadio) {
+        alert('Selecione a marca do refrigerante');
+        return;
+      }
+      marcaRefri = marcaRadio.value;
+      tamanhoRefri = document.getElementById('tamanhoRefri').value;
+    }
+
+    if (lanches.length === 0 && !incluiRefri) {
+      alert('Selecione pelo menos um lanche ou refrigerante.');
+      return;
+    }
+
+    let texto = 'Pedido: ';
+    if (lanches.length > 0) texto += `Lanches: ${lanches.join(', ')}`;
+    if (incluiRefri) texto += (lanches.length > 0 ? ' | ' : '') + `Refrigerante: ${marcaRefri} (${tamanhoRefri})`;
+    if (promoSelecionada) texto += ` | Promoção: ${promoSelecionada}`;
+
+    alert('Pedido finalizado!\n\n' + texto);
+    e.target.reset();
+    marcasRefri.style.display = 'none';
+  });
+</script>
+
+</body>
+</html>
